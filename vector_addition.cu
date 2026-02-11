@@ -66,7 +66,7 @@ int main(int argc, char* argv[]) {
     float milliseconds;
     cudaEventElapsedTime(&milliseconds, start, stop);
     printf("Time taken: %f milliseconds\n", milliseconds);
-    printf("Performance: %f GFLOPS\n", total_flops / (milliseconds * 1000));
+    printf("Performance: %f GFLOPS\n", total_flops / (milliseconds * 1e6));
 
     cudaDeviceSynchronize();
     cudaMemcpy(h_result, d_data_c, size, cudaMemcpyDeviceToHost);
